@@ -1,0 +1,45 @@
+<div class="container">
+    <div class="header__inner">
+
+        <a class="header__brand" href="/index.html">
+            Fit<span>Store</span>
+        </a>
+
+        <nav class="header__nav" aria-label="Main navigation">
+            <ul class="nav-list">
+                <li>
+                    <a href="/index.html" aria-current="page">Home</a>
+                </li>
+                <li>
+                    <a href="/src/product_listing/index.html">Products</a>
+                </li>
+                <li>
+                    <a href="/src/cart/index.html">Cart</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="header__actions">
+
+            <form class="header__search" action="/src/product_listing/index.html" method="get" role="search">
+                <label for="search-input" class="visually-hidden">
+                    Search products
+                </label>
+
+                <input class="form-control" type="search" id="search-input" name="search"
+                    placeholder="Search products...">
+
+                <button class="btn btn-primary" type="submit">
+                    Search
+                </button>
+            </form>
+
+            <a class="header__cart" href="/src/cart/index.html">
+                <span class="cart-count" aria-label="0 items in cart">0</span>
+                <img src="/public/images/cart.svg" alt="Cart image">
+
+            </a>
+
+        </div>
+    </div>
+</div>
