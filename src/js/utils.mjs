@@ -1,4 +1,4 @@
-// load template file from path via fetch
+// load template file from path via fetch - cargar archivo de plantilla desde una ruta mediante fetch
 export async function loadTemplate(path) {
     const res = await fetch(path);
     if (!res.ok) {
@@ -8,7 +8,7 @@ export async function loadTemplate(path) {
     return template;
 }
 
-// render single template with optional callback
+// render single template with optional callback - renderizar una única plantilla con una función de callback opcional
 export function renderWithTemplate(template, parentElement, data, callback) {
     parentElement.innerHTML = template;
 
