@@ -1,3 +1,4 @@
+
 import { resolve } from "path";
 import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
@@ -5,10 +6,10 @@ import { fileURLToPath } from "node:url";
 const rootDir = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
-    base: "/FitStore/",
+    base: "/",
 
     build: {
-        outDir: "docs",
+        outDir: "dist",
 
         rollupOptions: {
             input: {
