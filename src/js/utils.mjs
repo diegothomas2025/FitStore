@@ -1,7 +1,3 @@
-import headerTemplate from "../partials/header.html?raw";
-import footerTemplate from "../partials/footer.html?raw";
-
-
 // load template file from path via fetch - cargar archivo de plantilla desde una ruta mediante fetch
 export async function loadTemplate(path) {
     const res = await fetch(path);
@@ -28,8 +24,8 @@ export async function loadHeaderFooter() {
 
     try {
         const [headerTemplate, footerTemplate] = await Promise.all([
-            headerElement ? loadTemplate("/src/partials/header.html") : Promise.resolve(null),
-            footerElement ? loadTemplate("/src/partials/footer.html") : Promise.resolve(null)
+            headerElement ? loadTemplate(`${import.meta.env.BASE_URL}partials/header.html`) : Promise.resolve(null),
+            footerElement ? loadTemplate(`${import.meta.env.BASE_URL}partials/footer.html`) : Promise.resolve(null)
         ]);
         if (headerElement) {
             renderWithTemplate(headerTemplate, headerElement);
