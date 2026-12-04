@@ -39,5 +39,64 @@ export async function loadHeaderFooter() {
     }
 }
 
+// Get a parameter from the URL
+export function getParam(param) {
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    return urlParams.get(param);
+}
 
+// Render breadcrumb navigation
+export function renderBreadcrumb(crumbs) {
+    const main = document.querySelector("main");
+    if (!main) return;
 
+    const nav = document.createElement("nav");
+    nav.className = "breadcrumb-nav";
+    nav.setAttribute("aria-label", "Breadcrumb");
+
+    const list = document.createElement("ol");
+    list.className = "breadcrumb-list";
+
+    crumbs.forEach((crumb, index) => {
+        const item = document.createElement("li");
+        item.className = "breadcrumb-item";
+
+        const isLast = index === crumbs.length - 1;
+
+        if (crumb.url && !isLast) {
+            const link = document.createElement("a");
+            link.href = crumb.url;
+            link.textContent = crumb.label;
+            item.appendChild(link);
+        } else {
+            item.textContent = crumb.label;
+
+            if (isLast) {
+                item.setAttribute("aria-current", "page");
+            }
+        }
+
+        list.appendChild(item);
+    });
+
+    nav.appendChild(list);
+    main.prepend(nav);
+}
+
+// Render a list using a template function
+export function renderListWithTemplate(
+    templateFn,
+    parentElement,
+    list,
+    position = "afterbegin",
+    clear = false
+) {
+    if (clear) {
+        parentElement.innerHTML = "";
+    }
+
+    const htmlStrings = list.map(templateFn);
+
+    parentElement.insertAdjacentHTML(position, htmlStrings.join(""));
+}

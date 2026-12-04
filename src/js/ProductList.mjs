@@ -1,0 +1,122 @@
+
+import { renderListWithTemplate } from "./utils.mjs";
+
+// Creates the HTML template for a single product
+function productCardTemplate(product) {
+    const discount = Math.round(product.discountPercentage || 0);
+
+    return `
+        <li class="product-card">
+            <a href="/src/product_pages/index.html?id=${product.id}">
+                <div class="product-card__image">
+                    <img
+                        src="${product.thumbnail}"
+                        alt="${product.title}"
+                        loading="lazy"
+                    >
+                    ${discount > 0
+            ? `<span class="discount-badge">${discount}% OFF</span>`
+            : ""}
+                </div>
+
+                <div class="product-card__info">
+                    <h3 class="product-card__name">${product.title}</h3>
+                    <p class="product-card__description">
+                        ${product.description}
+                    </p>
+                    <p class="product-card__price">
+                        $${product.price.toFixed(2)}
+                    </p>
+                </div>
+            </a>
+        </li>
+    `;
+}
+
+export default class ProductList {
+    constructor(category, dataSource, listElement, searchTerm = null) {
+        this.category = category;
+        this.dataSource = dataSource;
+        this.listElement = listElement;
+        this.searchTerm = searchTerm;
+    }
+
+    async init() {
+        let products;
+
+        try {
+            products = this.searchTerm
+                ? await this.dataSource.searchProducts(this.searchTerm)
+                : await this.dataSource.getData(this.category);
+
+        } catch (error) {
+            console.error("Failed to load products:", error);
+
+            this.listElement.innerHTML = `
+                <li class="cart-empty">
+                    <p role="alert">
+                        Products could not be loaded. Please try again later.
+                    </p>
+                </li>
+            `;
+            return;
+        }
+
+        this.renderList(products);
+
+        if (!products.length) {
+            this.listElement.innerHTML = `
+                <li class="cart-empty">
+                    <p>No products found.</p>
+                </li>
+            `;
+        }
+
+        this.updateTitle();
+
+        const sortOption = document.querySelector("#sort-by");
+
+        if (sortOption) {
+            sortOption.addEventListener("change", (event) => {
+                const sortedProducts = [...products];
+
+                if (event.target.value === "name") {
+                    sortedProducts.sort((a, b) =>
+                        a.title.localeCompare(b.title)
+                    );
+                } else if (event.target.value === "price") {
+                    sortedProducts.sort((a, b) => a.price - b.price);
+                }
+
+                this.renderList(sortedProducts);
+            });
+        }
+    }
+
+    renderList(products) {
+        renderListWithTemplate(
+            productCardTemplate,
+            this.listElement,
+            products,
+            "afterbegin",
+            true
+        );
+    }
+
+    updateTitle() {
+        const title = document.getElementById("category-title");
+
+        if (!title) return;
+
+        if (this.searchTerm) {
+            title.textContent = `Search results for "${this.searchTerm}"`;
+        } else if (this.category) {
+            const name = this.category.replace("-", " ");
+
+            title.textContent = `Products: ${name.charAt(0).toUpperCase() + name.slice(1)
+                }`;
+        } else {
+            title.textContent = "All Products";
+        }
+    }
+}
