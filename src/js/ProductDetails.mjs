@@ -1,3 +1,5 @@
+import { updateCartCount } from "./utils.mjs";
+
 export default class ProductDetails {
     constructor(productId, dataSource) {
         this.productId = productId;
@@ -95,6 +97,7 @@ export default class ProductDetails {
         }
 
         localStorage.setItem(cartKey, JSON.stringify(cartItems));
+        updateCartCount();
 
         console.log("Product added to cart:", this.product.title);
     }

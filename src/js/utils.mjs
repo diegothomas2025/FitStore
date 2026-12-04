@@ -19,6 +19,9 @@ export function renderWithTemplate(template, parentElement, data, callback) {
 
 // load header and footer templates into DOM
 export async function loadHeaderFooter() {
+
+    window.addEventListener("pageshow", updateCartCount);
+
     const headerElement = document.querySelector("#header-container");
     const footerElement = document.querySelector("#footer-container");
 
@@ -29,6 +32,7 @@ export async function loadHeaderFooter() {
         ]);
         if (headerElement) {
             renderWithTemplate(headerTemplate, headerElement);
+            updateCartCount();
         }
         if (footerElement) {
             renderWithTemplate(footerTemplate, footerElement);
@@ -55,6 +59,28 @@ export function getLocalStorage(key) {
 export function setLocalStorage(key, data) {
     localStorage.setItem(key, JSON.stringify(data));
 }
+
+
+// Update the shopping cart counter
+export function updateCartCount() {
+    const cartCount = document.querySelector(".cart-count");
+
+    if (!cartCount) return;
+
+    const cartItems = getLocalStorage("fitstore-cart") || [];
+
+    const totalItems = cartItems.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
+    cartCount.textContent = totalItems;
+    cartCount.setAttribute(
+        "aria-label",
+        `${totalItems} items in cart`
+    );
+}
+
 
 // Render breadcrumb navigation
 export function renderBreadcrumb(crumbs) {

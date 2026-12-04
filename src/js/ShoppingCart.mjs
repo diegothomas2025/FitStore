@@ -2,7 +2,8 @@
 import {
     getLocalStorage,
     setLocalStorage,
-    renderListWithTemplate
+    renderListWithTemplate,
+    updateCartCount
 } from "./utils.mjs";
 
 function cartItemTemplate(item) {
@@ -105,6 +106,7 @@ export default class ShoppingCart {
         }
 
         this.renderTotal(cartItems);
+        updateCartCount();
     }
 
     changeQuantity(id, delta) {
