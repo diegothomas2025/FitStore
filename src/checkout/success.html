@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitStore | Order Confirmation</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/src/css/style.css">
+
+    <!-- Success JavaScript -->
+    <script type="module" src="/src/js/success.js"></script>
+</head>
+
+<body>
+
+    <header class="site-header" id="header-container"></header>
+
+    <main class="container order-success">
+
+        <section class="order-success__content">
+
+            <div class="order-success__icon" aria-hidden="true">
+                ✓
+            </div>
+
+            <h1>Order Confirmed!</h1>
+
+            <p>
+                Thank you for shopping with FitStore.
+                Your order has been successfully placed.
+            </p>
+
+            <div class="order-success__details">
+                <p>Order Total</p>
+                <strong id="successTotal">$0.00</strong>
+            </div>
+
+            <a href="/src/product_listing/index.html" class="btn btn-primary">
+                Continue Shopping
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer" id="footer-container"></footer>
+
+</body>
+
+</html>
