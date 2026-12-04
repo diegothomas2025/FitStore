@@ -1,0 +1,101 @@
+export default class ProductDetails {
+    constructor(productId, dataSource) {
+        this.productId = productId;
+        this.dataSource = dataSource;
+        this.product = null;
+    }
+
+    async init() {
+        if (!this.productId) {
+            this.showMessage("Product not found.");
+            return;
+        }
+
+        try {
+            this.product = await this.dataSource.findProductById(this.productId);
+        } catch (error) {
+            console.error("Failed to load product details:", error);
+            this.showMessage("Product details could not be loaded. Please try again later.");
+            return;
+        }
+
+        if (!this.product) {
+            this.showMessage("Product not found.");
+            return;
+        }
+
+        this.renderProductDetails();
+
+        const addToCartButton = document.getElementById("addToCart");
+
+        addToCartButton.addEventListener("click", () => {
+            this.addProductToCart();
+        });
+    }
+
+    showMessage(message) {
+        const productDetail = document.querySelector(".product-detail");
+
+        if (productDetail) {
+            productDetail.textContent = message;
+        }
+    }
+
+    renderProductDetails() {
+        const product = this.product;
+
+        const image = document.getElementById("productImage");
+        const brand = document.getElementById("p-brand");
+        const name = document.getElementById("p-name");
+        const price = document.getElementById("productPrice");
+        const description = document.getElementById("productDesc");
+        const discount = document.getElementById("productDiscount");
+
+        brand.textContent = product.brand || product.category || "";
+        name.textContent = product.title;
+        price.textContent = `$${product.price.toFixed(2)}`;
+        description.textContent = product.description;
+
+        image.src = product.thumbnail || product.images?.[0] || "";
+        image.alt = product.title;
+
+        document.title = `${product.title} | FitStore`;
+
+        if (product.discountPercentage > 0) {
+            const discountPercentage = Math.round(product.discountPercentage);
+
+            discount.textContent = `${discountPercentage}% OFF`;
+            discount.hidden = false;
+        } else {
+            discount.hidden = true;
+        }
+    }
+
+    addProductToCart() {
+        const cartKey = "fitstore-cart";
+
+        const cartItems = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+        const existingItem = cartItems.find(
+            (item) => item.id === this.product.id
+        );
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            const cartProduct = {
+                id: this.product.id,
+                title: this.product.title,
+                price: this.product.price,
+                thumbnail: this.product.thumbnail || this.product.images?.[0] || "",
+                quantity: 1
+            };
+
+            cartItems.push(cartProduct);
+        }
+
+        localStorage.setItem(cartKey, JSON.stringify(cartItems));
+
+        console.log("Product added to cart:", this.product.title);
+    }
+}

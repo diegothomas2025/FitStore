@@ -46,6 +46,16 @@ export function getParam(param) {
     return urlParams.get(param);
 }
 
+// Get data from localStorage
+export function getLocalStorage(key) {
+    return JSON.parse(localStorage.getItem(key));
+}
+
+// Save data to localStorage
+export function setLocalStorage(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
 // Render breadcrumb navigation
 export function renderBreadcrumb(crumbs) {
     const main = document.querySelector("main");
