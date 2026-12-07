@@ -21,6 +21,17 @@
 
         <div class="header__actions">
 
+            <div class="currency-selector">
+                <label for="currency-select" class="visually-hidden">
+                    Select currency
+                </label>
+            
+                <select id="currency-select" aria-label="Select currency">
+                    <option value="USD">USD ($)</option>
+                    <option value="ARS">ARS ($)</option>
+                </select>
+            </div>
+
             <form class="header__search" action="/src/product_listing/index.html" method="get" role="search">
                 <label for="search-input" class="visually-hidden">
                     Search products

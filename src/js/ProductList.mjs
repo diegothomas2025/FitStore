@@ -1,5 +1,5 @@
 
-import { renderListWithTemplate } from "./utils.mjs";
+import { renderListWithTemplate, formatPrice, updateExchangeRate, getSelectedCurrency } from "./utils.mjs";
 
 // Creates the HTML template for a single product
 function productCardTemplate(product) {
@@ -25,7 +25,7 @@ function productCardTemplate(product) {
                         ${product.description}
                     </p>
                     <p class="product-card__price">
-                        $${product.price.toFixed(2)}
+                        ${formatPrice(product.price)}
                     </p>
                 </div>
             </a>
@@ -39,6 +39,8 @@ export default class ProductList {
         this.dataSource = dataSource;
         this.listElement = listElement;
         this.searchTerm = searchTerm;
+        this.products = [];
+        this.displayedProducts = [];
     }
 
     async init() {
@@ -72,6 +74,20 @@ export default class ProductList {
             `;
         }
 
+        this.products = products;
+        this.displayedProducts = [...products];
+
+        window.addEventListener("pageshow", async (event) => {
+            if (event.persisted) {
+                await updateExchangeRate(getSelectedCurrency());
+                this.updatePrices();
+            }
+        });
+        // Update prices when the currency changes
+        window.addEventListener("currencychange", () => {
+            this.updatePrices();
+        });
+
         this.updateTitle();
 
         const sortOption = document.querySelector("#sort-by");
@@ -88,7 +104,8 @@ export default class ProductList {
                     sortedProducts.sort((a, b) => a.price - b.price);
                 }
 
-                this.renderList(sortedProducts);
+                this.displayedProducts = sortedProducts;
+                this.renderList(this.displayedProducts);
             });
         }
     }
@@ -101,6 +118,10 @@ export default class ProductList {
             "afterbegin",
             true
         );
+    }
+
+    updatePrices() {
+        this.renderList(this.displayedProducts);
     }
 
     updateTitle() {

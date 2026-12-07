@@ -2,8 +2,8 @@
 import ShoppingCart from "./ShoppingCart.mjs";
 import { loadHeaderFooter } from "./utils.mjs";
 
-loadHeaderFooter();
+await loadHeaderFooter();
 
 const cart = new ShoppingCart("fitstore-cart", ".product-list");
 
-cart.renderCart();
+cart.init();

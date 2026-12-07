@@ -3,7 +3,10 @@ import {
     getLocalStorage,
     setLocalStorage,
     renderListWithTemplate,
-    updateCartCount
+    updateCartCount,
+    formatPrice,
+    updateExchangeRate,
+    getSelectedCurrency
 } from "./utils.mjs";
 
 function cartItemTemplate(item) {
@@ -20,7 +23,7 @@ function cartItemTemplate(item) {
                 </a>
 
                 <p class="cart-card__price">
-                    $${(item.price * item.quantity).toFixed(2)}
+                    ${formatPrice(item.price * item.quantity)}
                 </p>
 
                 <div class="cart-card__quantity">
@@ -70,6 +73,21 @@ export default class ShoppingCart {
     constructor(key, parentSelector) {
         this.key = key;
         this.parentSelector = parentSelector;
+    }
+
+    init() {
+        this.renderCart();
+
+        window.addEventListener("currencychange", () => {
+            this.renderCart();
+        });
+
+        window.addEventListener("pageshow", async (event) => {
+            if (event.persisted) {
+                await updateExchangeRate(getSelectedCurrency());
+                this.renderCart();
+            }
+        });
     }
 
     renderCart() {
@@ -154,7 +172,7 @@ export default class ShoppingCart {
             );
 
             cartFooter.classList.remove("hide");
-            cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+            cartTotal.textContent = `Total: ${formatPrice(total)}`;
         } else {
             cartFooter.classList.add("hide");
             cartTotal.textContent = "";

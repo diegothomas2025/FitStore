@@ -1,4 +1,4 @@
-import { updateCartCount } from "./utils.mjs";
+import { updateCartCount, formatPrice } from "./utils.mjs";
 
 export default class ProductDetails {
     constructor(productId, dataSource) {
@@ -27,6 +27,11 @@ export default class ProductDetails {
         }
 
         this.renderProductDetails();
+        
+        window.addEventListener("currencychange", () => {
+            this.renderProductDetails();
+        });
+        
 
         const addToCartButton = document.getElementById("addToCart");
 
@@ -55,7 +60,7 @@ export default class ProductDetails {
 
         brand.textContent = product.brand || product.category || "";
         name.textContent = product.title;
-        price.textContent = `$${product.price.toFixed(2)}`;
+        price.textContent = formatPrice(product.price);
         description.textContent = product.description;
 
         image.src = product.thumbnail || product.images?.[0] || "";

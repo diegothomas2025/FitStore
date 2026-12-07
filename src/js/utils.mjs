@@ -1,3 +1,5 @@
+import CurrencyService from "./currencyService.mjs";
+
 // load template file from path via fetch - cargar archivo de plantilla desde una ruta mediante fetch
 export async function loadTemplate(path) {
     const res = await fetch(path);
@@ -33,6 +35,7 @@ export async function loadHeaderFooter() {
         if (headerElement) {
             renderWithTemplate(headerTemplate, headerElement);
             updateCartCount();
+            await initializeCurrencySelector();
         }
         if (footerElement) {
             renderWithTemplate(footerTemplate, footerElement);
@@ -58,6 +61,82 @@ export function getLocalStorage(key) {
 // Save data to localStorage
 export function setLocalStorage(key, data) {
     localStorage.setItem(key, JSON.stringify(data));
+}
+
+
+const currencyService = new CurrencyService();
+
+let exchangeRate = 1;
+
+// Get the selected currency
+export function getSelectedCurrency() {
+    return getLocalStorage("fitstore-currency") || "USD";
+}
+
+// Get the exchange rate
+export async function updateExchangeRate(currency) {
+    if (currency === "USD") {
+        exchangeRate = 1;
+        return;
+    }
+
+    exchangeRate = await currencyService.getExchangeRate("USD", currency);
+}
+
+// Format a price using the selected currency
+export function formatPrice(amount) {
+    const currency = getSelectedCurrency();
+
+    const convertedAmount = Number(amount) * exchangeRate;
+
+    return new Intl.NumberFormat(
+        currency === "ARS" ? "es-AR" : "en-US",
+        {
+            style: "currency",
+            currency: currency,
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    ).format(convertedAmount);
+}
+
+// Initialize the currency selector
+export async function initializeCurrencySelector() {
+    const selector = document.querySelector("#currency-select");
+
+    if (!selector) return;
+
+    const selectedCurrency = getSelectedCurrency();
+
+    selector.value = selectedCurrency;
+
+    try {
+        await updateExchangeRate(selectedCurrency);
+    } catch (error) {
+        console.error("Unable to load exchange rate:", error);
+    }
+
+    selector.addEventListener("change", async () => {
+        const newCurrency = selector.value;
+
+        try {
+            await updateExchangeRate(newCurrency);
+
+            setLocalStorage("fitstore-currency", newCurrency);
+
+            window.dispatchEvent(
+                new CustomEvent("currencychange", {
+                    detail: { currency: newCurrency }
+                })
+            );
+
+        } catch (error) {
+            console.error("Unable to change currency:", error);
+            selector.value = getSelectedCurrency();
+
+            alert("Currency conversion is currently unavailable.");
+        }
+    });
 }
 
 

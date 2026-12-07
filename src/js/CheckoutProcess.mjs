@@ -1,5 +1,5 @@
 
-import { getLocalStorage, setLocalStorage } from "./utils.mjs";
+import { getLocalStorage, setLocalStorage, formatPrice, updateExchangeRate, getSelectedCurrency } from "./utils.mjs";
 
 export default class CheckoutProcess {
     constructor(key) {
@@ -15,6 +15,17 @@ export default class CheckoutProcess {
         this.list = getLocalStorage(this.key) || [];
 
         this.calculateItemSummary();
+
+        window.addEventListener("currencychange", () => {
+            this.calculateItemSummary();
+        });
+
+        window.addEventListener("pageshow", async (event) => {
+            if (event.persisted) {
+                await updateExchangeRate(getSelectedCurrency());
+                this.calculateItemSummary();
+            }
+        });
     }
 
     // Calculate the number of items and subtotal
@@ -33,7 +44,7 @@ export default class CheckoutProcess {
         );
 
         itemNumElement.textContent = itemCount;
-        subtotalElement.textContent = `$${this.itemTotal.toFixed(2)}`;
+        subtotalElement.textContent = formatPrice(this.itemTotal);
 
         this.calculateOrderTotal();
     }
@@ -52,8 +63,8 @@ export default class CheckoutProcess {
         const shippingElement = document.querySelector("#shipping");
         const totalElement = document.querySelector("#orderTotal");
 
-        shippingElement.textContent = `$${this.shipping.toFixed(2)}`;
-        totalElement.textContent = `$${this.orderTotal.toFixed(2)}`;
+        shippingElement.textContent = formatPrice(this.shipping);
+        totalElement.textContent = formatPrice(this.orderTotal);
     }
 
     // Convert form data into an object

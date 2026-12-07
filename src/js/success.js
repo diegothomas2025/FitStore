@@ -1,8 +1,8 @@
 
-import { loadHeaderFooter, getLocalStorage } from "./utils.mjs";
+import { loadHeaderFooter, getLocalStorage, formatPrice } from "./utils.mjs";
 
 // Load shared components
-loadHeaderFooter();
+await loadHeaderFooter();
 
 // Retrieve the completed order
 const order = getLocalStorage("fitstore-order");
@@ -11,7 +11,7 @@ const order = getLocalStorage("fitstore-order");
 const totalElement = document.querySelector("#successTotal");
 
 if (order && totalElement) {
-    totalElement.textContent = `$${Number(order.orderTotal).toFixed(2)}`;
+    totalElement.textContent = formatPrice(Number(order.orderTotal));
 } else if (totalElement) {
     totalElement.textContent = "Order information unavailable";
 }

@@ -3,7 +3,7 @@ import { loadHeaderFooter } from "./utils.mjs";
 import CheckoutProcess from "./CheckoutProcess.mjs";
 
 // Load shared header and footer
-loadHeaderFooter();
+await loadHeaderFooter();
 
 // Initialize checkout
 const order = new CheckoutProcess("fitstore-cart");
