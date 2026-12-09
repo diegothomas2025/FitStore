@@ -1399,3 +1399,36 @@ a {
         }
     }
 }
+
+/* =================================
+   HERO ENTRANCE ANIMATION
+================================= */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero__text {
+    animation: fadeInUp 0.7s ease-out both;
+}
+
+.hero__image {
+    animation: fadeInUp 0.7s ease-out 0.2s both;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .hero__text,
+    .hero__image {
+        animation: none;
+    }
+}
