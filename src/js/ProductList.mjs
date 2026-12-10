@@ -34,6 +34,8 @@ function productCardTemplate(product) {
 }
 
 export default class ProductList {
+    // Initializes the product list with its category, data source, and HTML container.
+    // An optional search term can be used to display search results instead of category products.
     constructor(category, dataSource, listElement, searchTerm = null) {
         this.category = category;
         this.dataSource = dataSource;
@@ -43,9 +45,11 @@ export default class ProductList {
         this.displayedProducts = [];
     }
 
+    // Loads products from the API, handles errors, and initializes the list functionality.
     async init() {
         let products;
 
+        // Searches for products if a search term exists; otherwise, loads products by category.
         try {
             products = this.searchTerm
                 ? await this.dataSource.searchProducts(this.searchTerm)
@@ -90,6 +94,7 @@ export default class ProductList {
 
         this.updateTitle();
 
+        // Adds sorting functionality if the sort selector exists on the page.
         const sortOption = document.querySelector("#sort-by");
 
         if (sortOption) {
@@ -110,6 +115,7 @@ export default class ProductList {
         }
     }
 
+    // Renders a collection of products inside the product list container.
     renderList(products) {
         renderListWithTemplate(
             productCardTemplate,
@@ -120,10 +126,12 @@ export default class ProductList {
         );
     }
 
+    // Re-renders the product list to update prices using the currently selected currency.
     updatePrices() {
         this.renderList(this.displayedProducts);
     }
 
+    // Sets the page heading based on whether the user is viewing a category, search results, or all products.
     updateTitle() {
         const title = document.getElementById("category-title");
 

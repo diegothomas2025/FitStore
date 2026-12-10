@@ -1,5 +1,6 @@
 import { updateCartCount, formatPrice } from "./utils.mjs";
 
+// Initializes the class with the product ID and the data source used to retrieve its information.
 export default class ProductDetails {
     constructor(productId, dataSource) {
         this.productId = productId;
@@ -7,7 +8,10 @@ export default class ProductDetails {
         this.product = null;
     }
 
+    // Loads the selected product, handles possible errors, and initializes the page functionality.
     async init() {
+
+        // Checks whether a valid product ID was provided.
         if (!this.productId) {
             this.showMessage("Product not found.");
             return;
@@ -40,6 +44,7 @@ export default class ProductDetails {
         });
     }
 
+    // Displays a message inside the product details section.
     showMessage(message) {
         const productDetail = document.querySelector(".product-detail");
 
@@ -48,6 +53,7 @@ export default class ProductDetails {
         }
     }
 
+    // Updates the product information displayed in the HTML elements.
     renderProductDetails() {
         const product = this.product;
 
@@ -78,6 +84,7 @@ export default class ProductDetails {
         }
     }
 
+    // Adds the current product to Local Storage or increases its quantity if it already exists.
     addProductToCart() {
         const cartKey = "fitstore-cart";
 
